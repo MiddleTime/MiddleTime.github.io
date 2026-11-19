@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Õpi, kuidas veebi-API töötab, ja katseta 24 tasuta näidet brauseris või PowerShellis.">
+  <meta name="theme-color" content="#f8f8f1">
+  <title>Liideselabor · API-labor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="examples.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#sisu">Liigu sisu juurde</a>
+  <header class="top"><div class="wrap top-inner">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">⌘</span> liidese<span>labor</span></a>
+    <nav aria-label="Peamenüü"><a href="index.html">Liidesed</a><a href="api.html" aria-current="page">API-labor</a></nav>
+  </div></header>
+  <main id="sisu">
+    <section class="hero wrap" aria-labelledby="pealkiri">
+      <div class="hero-copy">
+        <p class="kicker"><span></span> 02 / API-LABOR</p>
+        <h1 id="pealkiri">Saada ise<br><a class="hero-term" data-term="päring">päring</a>.</h1>
+        <p>Õpi lugema veebipäringut, tee katse ja vaata vastust. Kõik 24 näidet on tasuta ning töötavad ilma konto ja API-võtmeta.</p>
+        <div class="actions"><a class="button primary" href="#katsed">Ava katsed</a><a class="button outline" href="#teooria">Õpi põhitõed</a></div>
+      </div>
+      <div class="hero-diagram">
+        <div class="diagram-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>PÄRING JA VASTUS</span></div>
+        <div class="diagram-body api-diagram"><div class="api-pair"><span>Klient</span><span>Server</span></div><div class="track right"><code>GET /posts/1</code></div><div class="track left"><code>200 OK · JSON</code></div><div class="diagram-caption"><span class="pulse"></span> Klient küsib. Server vastab.</div></div>
+      </div>
+    </section>
+    <div class="strip"><div class="wrap"><span>Üks päring. Üks vastus.</span><span class="strip-flow" aria-hidden="true">KLIENT <i></i> HTTP <i></i> SERVER</span></div></div>
+    <section class="section wrap" id="teooria">
+      <p class="kicker"><span></span> SAMM 1</p><h2>Kuidas veebi-API töötab?</h2>
+      <p class="intro"><a data-term="rakendusliides">API</a> (inglise keeles <em>Application Programming Interface</em>) kirjeldab, mida üks programm teiselt küsida saab, kuidas küsida ja millist vastust oodata. Veebi-API puhul saadab <a data-term="klient">klient</a> interneti kaudu <a data-term="päring">päringu</a> ja <a data-term="server">server</a> saadab <a data-term="vastus">vastuse</a>.</p>
+      <div class="flow-grid">
+        <article><b>1. Klient koostab päringu</b><p><a data-term="meetod">Meetod</a> määrab toimingu. <a data-term="aadress">URL</a> näitab sihtkohta. <a data-term="päis">Päised</a> annavad lisateavet ja <a data-term="keha">keha</a> võib sisaldada saadetavaid andmeid.</p></article>
+        <article><b>2. Server töötleb päringut</b><p><a data-term="protokoll">HTTP</a> määrab suhtlusreeglid. <a data-term="krüpteerimine">HTTPS</a> kaitseb liiklust teel serverini. API <a data-term="dokumentatsioon">dokumentatsioon</a> ütleb, milliseid päringuid server aktsepteerib.</p></article>
+        <article><b>3. Klient loeb vastust</b><p><a data-term="olek">Olekukood</a> näitab, kuidas läks. Vastuse keha sisaldab sageli <a data-term="andmevorming">JSON-i</a>, mida programm saab töödelda ja ekraanil kuvada.</p></article>
+      </div>
+      <div class="compare theory-split">
+        <article><h3>Loe URL-i osade kaupa</h3><pre><code>https://jsonplaceholder.typicode.com/posts?userId=1</code></pre><dl><div><dt>https</dt><dd><a data-term="protokoll">Protokoll</a></dd></div><div><dt>jsonplaceholder.typicode.com</dt><dd><a data-term="domeen">Domeeninimi</a></dd></div><div><dt>/posts</dt><dd><a data-term="tee">Tee</a> postituste juurde</dd></div><div><dt>?userId=1</dt><dd><a data-term="parameeter">Päringuparameeter</a>. Kuva ainult kasutaja 1 postitused.</dd></div></dl><p><a data-term="lõpp-punkt">Lõpp-punkt</a> (<em>endpoint</em>) on API kindel koht, kuhu päring saata. Sama tee võib toetada mitut meetodit.</p></article>
+        <article><h3>Loe JSON-vastust</h3><pre><code>{
+  "id": 1,
+  "title": "Esimene postitus",
+  "published": true,
+  "tags": ["kool", "API"]
+}</code></pre><p>Näidisvastus. Looksulgudes on <a data-term="objekt">objekt</a> ja nurksulgudes <a data-term="massiiv">massiiv</a>. Siin on <code>title</code> tekst, <code>id</code> arv ja <code>published</code> tõeväärtus. PowerShellis saad pealkirja lugeda käsuga <code>$vastus.title</code>.</p></article>
+      </div>
+      <div class="compare theory-split">
+        <article><h3>Vali <a data-term="meetod">meetod</a></h3><dl><div><dt>GET</dt><dd>Küsi andmeid.</dd></div><div><dt>POST</dt><dd>Saada andmeid, näiteks uue kirje loomiseks.</dd></div><div><dt>PUT</dt><dd>Asenda terve kirje.</dd></div><div><dt>PATCH</dt><dd>Muuda osa kirjest.</dd></div><div><dt>DELETE</dt><dd>Kustuta kirje.</dd></div></dl></article>
+        <article><h3>Leia <a data-term="olek">olekukood</a></h3><dl><div><dt>200</dt><dd>Päring õnnestus.</dd></div><div><dt>201</dt><dd>Kirje loodi.</dd></div><div><dt>400 / 404</dt><dd>Vigane päring / kirjet või teed ei leitud.</dd></div><div><dt>401 / 403</dt><dd>Vaja on autentida / juurdepääs on keelatud.</dd></div><div><dt>429 / 500</dt><dd>Liiga palju päringuid / serveris tekkis viga.</dd></div></dl></article>
+      </div>
+      <p class="note"><strong><a data-term="võti">API-võti</a> ja <a data-term="piirang">päringupiirang</a>.</strong> Mõni teenus nõuab kliendi tuvastamiseks võtit. Ka võtmeta teenus võib piirata, mitu päringut saab korraga teha. Katseta ükshaaval.</p>
+    </section>
+    <section class="section soft" id="katsed"><div class="wrap">
+      <p class="kicker"><span></span> SAMM 2</p><h2>24 katset. Vali üks.</h2>
+      <p class="intro">Vajuta „Saada päring“, et teha päris HTTP-päring. PowerShellis katsetamiseks kopeeri käsk, kleebi see Windows PowerShelli ja vajuta Enter. Päringuteks on vaja internetiühendust.</p>
+      <div class="lab" id="lab">
+        <div class="lab-controls"><label for="category">Teema<select id="category"><option value="">Kõik teemad</option></select></label><label for="example">Katse<select id="example"></select></label></div>
+        <div class="lab-main">
+          <div class="lab-head"><p class="kicker" id="service"></p><h3 id="example-title"></h3><p id="example-desc"></p><p class="exercise" id="exercise"></p><a id="api-docs" target="_blank" rel="noopener noreferrer">Teenuse dokumentatsioon (inglise keeles)</a></div>
+          <div class="request"><span class="method" id="method"></span><code id="url"></code><button id="run" class="button primary" type="button">Saada päring</button></div>
+          <div class="console-grid">
+            <div class="console"><div class="console-title"><h4>PowerShell</h4><button class="small-button" id="copy" type="button">Kopeeri käsk</button></div><pre><code id="command"></code></pre><p id="copy-status" class="copy-status" aria-live="polite"></p></div>
+            <div class="console"><div class="console-title"><h4>Serveri vastus</h4><span id="status" role="status">Ootel</span></div><pre id="output" tabindex="0" aria-label="Serveri vastuse sisu">Vastus ilmub siia pärast päringu saatmist.</pre></div>
+          </div>
+        </div>
+      </div>
+      <noscript><p>Katsete kasutamiseks luba brauseris JavaScript.</p></noscript>
+      <details class="help"><summary>Mis siis, kui päring ei tööta?</summary><p>Kontrolli internetiühendust ja vaata olekukoodi. Kui brauseri <a data-term="turve">turvareeglid</a> (CORS) ei luba teise veebiaadressi vastust lugeda, proovi sama käsku PowerShellis. Kui teenus annab koodi 429, oota enne uut katset. Vea vaates saad valida ka teise teenuse näite.</p></details>
+    </div></section>
+    <section class="section wrap"><p class="kicker"><span></span> SAMM 3</p><h2>Kontrolli ennast.</h2><div class="compare"><details class="help"><summary>Mida muudab <code>?limit=3</code>?</summary><p>See annab teenusele parameetri <code>limit</code> väärtusega 3. DummyJSONi loendist saad kuni kolm kirjet.</p></details><details class="help"><summary>Miks proovipostitus pärast POST-i loendisse ei ilmu?</summary><p>JSONPlaceholder vastab nii, nagu oleks kirje loodud, kuid jätab päris andmed muutmata. Proovi katses „Loo proovipostitus“.</p></details></div></section>
+  </main>
+  <footer class="footer"><div class="wrap"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">⌘</span> liidese<span>labor</span></a><p>Allajoonitud mõisted avanevad uuel vahekaardil <a href="https://sonaveeb.ee/" target="_blank" rel="noopener noreferrer">Sõnaveebis</a>.</p></div></footer>
+</body>
+</html>

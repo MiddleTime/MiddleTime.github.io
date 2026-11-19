@@ -1,155 +1,78 @@
 <!doctype html>
 <html lang="et">
 <head>
-  <meta charset="utf-8" />
-  <title>Mina olen digikangelane</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg1: #0b0f1a; --bg2: #0f1426;
-      --text: #e8eeff; --muted: #9db0ff;
-      --accent: #7aa2ff; --accent2: #5affc9;
-      --card: #121833; --shadow: 0 18px 40px rgba(0,0,0,.35);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; font-family: "Poppins", system-ui, -apple-system, Arial, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(800px 400px at 70% -10%, #1b2455 0%, transparent 60%),
-        radial-gradient(1000px 600px at -20% 10%, #1a2e5a 0%, transparent 60%),
-        linear-gradient(180deg, var(--bg1), var(--bg2));
-    }
-    header {
-      position: sticky; top: 0; backdrop-filter: blur(8px);
-      background: linear-gradient(180deg, #0b0f1acc, #0b0f1a00);
-      border-bottom: 1px solid #ffffff10;
-    }
-    nav {
-      max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 20px;
-    }
-    .brand { font-weight: 900; letter-spacing: .03em; }
-    .menu { display: flex; gap: 18px; list-style: none; padding: 0; margin: 0; }
-    .menu a { color: var(--text); text-decoration: none; font-weight: 600; opacity: .85; }
-    .menu a:hover { opacity: 1; }
-    .cta {
-      padding: 10px 16px; border-radius: 999px; background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: #041018; font-weight: 800; text-decoration: none; box-shadow: 0 10px 24px rgba(122,162,255,.3);
-      transition: transform .15s ease, box-shadow .2s ease;
-    }
-    .cta:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(122,162,255,.4); }
-
-    .hero {
-      max-width: 1100px; margin: 40px auto; padding: 40px 20px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px;
-    }
-    .title {
-      font-size: clamp(2rem, 6vw, 4rem); line-height: 1.05; margin: 0 0 12px;
-      background: linear-gradient(120deg, var(--text), #b9c9ff);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .subtitle { color: var(--muted); margin: 0 0 18px; }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .ghost { border: 1px solid #ffffff30; color: var(--text); padding: 10px 16px; border-radius: 999px; text-decoration: none; }
-
-    .card {
-      background: linear-gradient(180deg, #0f1535, #0b1130);
-      border: 1px solid #ffffff15; border-radius: 18px; padding: 18px; box-shadow: var(--shadow);
-    }
-    .profile {
-      display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center;
-    }
-    .avatar {
-      width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid #ffffff18; box-shadow: 0 8px 20px rgba(0,0,0,.35);
-      animation: float 3s ease-in-out infinite;
-    }
-    .badge { display: inline-block; padding: 6px 10px; border-radius: 999px;
-      background: linear-gradient(135deg, #2b375f, #1b254a); border: 1px solid #ffffff22; color: #cfe1ff; font-weight: 700; }
-    .skills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .skill { padding: 6px 10px; border-radius: 999px; background: #0e1a3b; border: 1px solid #ffffff18; color: #b9c9ff; }
-    .cards {
-      max-width: 1100px; margin: 0 auto 40px; padding: 0 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
-    }
-    .mini { padding: 16px; border-radius: 16px; background: #0d1537; border: 1px solid #ffffff15; }
-    .mini h3 { margin: 0 0 8px; }
-    .mini p { margin: 0; color: #c7d5ff; }
-
-    footer { border-top: 1px solid #ffffff10; color: #93a6ff; text-align: center; padding: 20px; }
-
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; }
-      .cards { grid-template-columns: 1fr; }
-    }
-    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Õpi tundma liideseid roolist veebipäringuni. Proovi ise ja jätka API-laboris.">
+  <meta name="theme-color" content="#f8f8f1">
+  <title>Liideselabor · Mis on liides?</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
 </head>
 <body>
-  <header>
-    <nav>
-      <div class="brand">Digikangelane</div>
-      <ul class="menu">
-        <li><a href="#about">Minust</a></li>
-        <li><a href="#skills">Oskused</a></li>
-        <li><a href="#works">Tööd</a></li>
-      </ul>
-      <a class="cta" href="#start">Alusta</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div>
-        <h1 class="title">Ehitan liideseid, mis tunduvad kiired</h1>
-        <p class="subtitle">HTML, CSS ja näpuotsaga julget maitset.</p>
-        <div class="actions">
-          <a class="cta" href="#works">Vaata töid</a>
-          <a class="ghost" href="#contact">Võta ühendust</a>
+  <a class="skip" href="#sisu">Liigu sisu juurde</a>
+  <header class="top"><div class="wrap top-inner">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">⌘</span> liidese<span>labor</span></a>
+    <nav aria-label="Peamenüü"><a href="index.html" aria-current="page">Liidesed</a><a href="api.html">API-labor</a></nav>
+  </div></header>
+  <main id="sisu">
+    <section class="hero wrap" aria-labelledby="pealkiri">
+      <div class="hero-copy">
+        <p class="kicker"><span></span> 01 / LIIDESED</p>
+        <h1 id="pealkiri">Mis on<br><a class="hero-term" data-term="liides">liides</a>?</h1>
+        <p>Rool, pistikupesa ja mängupult teevad eri asju, aga neil on üks ühine nipp. Need annavad meile kindla viisi millegi juhtimiseks või ühendamiseks.</p>
+        <div class="actions"><a class="button primary" href="#argipaev">Alusta siit</a><a class="button outline" href="api.html">Mine API-laborisse</a></div>
+      </div>
+      <div class="hero-diagram" aria-label="Sina keerad rooli, auto muudab suunda">
+        <div class="diagram-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>LIIDES TÖÖS</span></div>
+        <div class="diagram-body">
+          <div class="hero-nodes" aria-hidden="true">
+            <div class="hero-node"><span>✋</span><b>Sina</b></div><span class="wire"></span>
+            <div class="hero-node hot"><span><i class="wheel"></i></span><b>Rool</b></div><span class="wire"></span>
+            <div class="hero-node"><span>🚗</span><b>Auto</b></div>
+          </div>
+          <div class="diagram-caption"><span class="pulse"></span> Keerad rooli. Auto muudab suunda.</div>
         </div>
       </div>
-
-      <article class="card profile" id="about">
-        <img class="avatar" src="https://picsum.photos/seed/hero/300" alt="Profiilipilt">
-        <div>
-          <span class="badge">#veebilooja</span>
-          <p style="margin:8px 0 0; color:#cfe1ff;">Mulle meeldivad puhas kood, väljendusrikas tüpograafia ja korralikud vahed.</p>
-          <div class="skills" id="skills">
-            <span class="skill">HTML5</span>
-            <span class="skill">CSS3</span>
-            <span class="skill">Flexbox</span>
-            <span class="skill">Animatsioonid</span>
-          </div>
-        </div>
-      </article>
     </section>
-
-    <section class="cards" id="works">
-      <article class="mini">
-        <h3>Plakati‑landing</h3>
-        <p>Suur pealkiri, kontrast ja rütm.</p>
-      </article>
-      <article class="mini">
-        <h3>Galerii</h3>
-        <p>Kaartide võrk Flexboxiga.</p>
-      </article>
-
-<a href="https://google.com">
-       <article class="mini">
-        <h3>Nupud‑raketid</h3>
-        <p>Hover‑efektid ja sära.</p>
-      </article>
-</a>
-
-
-      <article class="mini">
-        <h3>Nupud‑raketid</h3>
-        <p>Hover‑efektid ja sära.</p>
-      </article>
+    <div class="strip"><div class="wrap"><span>Kuidas asjad omavahel suhtlevad?</span><span class="strip-flow" aria-hidden="true">SISEND <i></i> LIIDES <i></i> VÄLJUND</span></div></div>
+    <section class="section wrap" id="argipaev" aria-labelledby="argi-title">
+      <p class="kicker"><span></span> SAMM 1</p>
+      <h2 id="argi-title">Liidesed on kõikjal.</h2>
+      <p class="intro"><a data-term="liides">Liides</a> on koht või kokkulepitud viis, mille kaudu inimene, seade või programm saab teisega suhelda. Vali näide ja klõpsa nupul, et näha, mis juhtub.</p>
+      <div class="playground" id="physical-demo"><div class="demo-tabs" role="group" aria-label="Vali näide"></div><div class="demo-view">
+        <div class="demo-copy"><h3 id="demo-title"></h3><p id="demo-desc"></p><button type="button" class="button primary" id="demo-action"></button></div>
+        <div class="demo-stage" id="demo-stage"><div class="demo-symbol" id="demo-symbol" aria-hidden="true"></div><p id="demo-result" aria-live="polite"></p></div>
+      </div></div>
+      <div class="lesson-grid" aria-label="Veel näiteid">
+        <article><span class="tile-icon" aria-hidden="true">◉</span><h3><a data-term="nupp">Liftinupp</a></h3><p>Vajutad korruse numbrit. Lift võtab soovi vastu ja sõidab valitud korrusele.</p></article>
+        <article><span class="tile-icon" aria-hidden="true">▣</span><h3><a data-term="kaardilugeja">Kaardilugeja</a></h3><p>Viipad kaardiga lugeja juures. Lugeja edastab kaardi andmed ja süsteem otsustab, kas uks avada.</p></article>
+        <article><span class="tile-icon" aria-hidden="true">♫</span><h3><a data-term="pistik">Kõrvaklapipistik</a></h3><p>Ühendad sobiva pistiku heliväljundisse. Helisignaal jõuab juhtme kaudu klappidesse.</p></article>
+      </div>
     </section>
+    <section class="section soft" id="reeglid" aria-labelledby="reeglid-title"><div class="wrap">
+      <p class="kicker"><span></span> SAMM 2</p>
+      <h2 id="reeglid-title">Miks liidest vaja on?</h2>
+      <p class="intro">USB-C kuju aitab pistiku pesaga ühendada. Sama kujuga kaablid võivad siiski toetada erinevat laadimisvõimsust ja andmeedastuskiirust. Koostööks peavad sobima ka kokkulepitud reeglid.</p>
+      <div class="flow-grid">
+        <article><b><a data-term="sisend">Sisend</a></b><p>Annad käsu või ühendad seadme. Näiteks pöörad rooli.</p></article>
+        <article><b><a data-term="standard">Standard</a> või kokkulepe</b><p>Osapooled teavad, kuidas sisendit tõlgendada. Rooli pööramise suund juhib rattaid.</p></article>
+        <article><b><a data-term="väljund">Väljund</a></b><p>Süsteem teeb midagi või annab vastuse. Auto muudab suunda.</p></article>
+      </div>
+      <p class="note"><strong>Mis sellest kasu on?</strong> Saad autot juhtida roolimehhanismi ehitust tundmata. Kui laenad sõbra kaablit, aitab ühine standard seadmetel koostööd teha.</p>
+    </div></section>
+    <section class="section wrap" id="tarkvara" aria-labelledby="tarkvara-title">
+      <p class="kicker"><span></span> SAMM 3</p>
+      <h2 id="tarkvara-title">Pistikust programmini.</h2>
+      <p class="intro">Ka <a data-term="tarkvara">tarkvara</a> vajab kokkulepitud viise suhtlemiseks. Vaata, kes kasutab iga liidest ja mida ta sealt saab.</p>
+      <div class="compare">
+        <article><span class="tile-icon" aria-hidden="true">▦</span><h3><a data-term="kasutajaliides">Kasutajaliides</a></h3><p>Inimene suhtleb programmiga. Vajutad muusikaäpis nuppu „Esita“ ja lugu hakkab mängima.</p><div class="mini-flow">Inimene <i></i> nupp <i></i> muusikaäpp</div></article>
+        <article><span class="tile-icon" aria-hidden="true">{ }</span><h3><a data-term="rakendusliides">Rakendusliides</a> ehk API</h3><p>Programm suhtleb teise programmi või selle osaga. Ilmaäpp küsib ilmateenuselt andmeid Tallinna temperatuuri kohta.</p><div class="mini-flow">Ilmaäpp <i></i> päring <i></i> ilmateenus</div></article>
+      </div>
+      <article class="code-lesson"><div><h3>API võib olla ka su brauseris</h3><p>JavaScript kutsub brauseri <a data-term="meetod">meetodi</a> <code>querySelector</code> välja ning saab sobiva veebilehe elemendi või väärtuse <code>null</code>. Järgmisel lehel uurime veebis töötavaid API-sid.</p></div><div><pre><code>document.querySelector('h1')</code></pre><button id="dom-run" type="button" class="button primary">Leia lehe pealkiri</button><p id="dom-result" aria-live="polite"></p></div></article>
+    </section>
+    <section class="section wrap final-section"><div class="cta"><div><p class="kicker"><span></span> JÄRGMINE PEATUS</p><h2>Nüüd saada ise päring.</h2><p>24 katset brauseris ja PowerShellis.</p></div><a class="button dark" href="api.html">Ava API-labor</a></div></section>
   </main>
-
-  <footer id="start">
-    © 2026 Digikangelane — tehtud armastusega CSS‑i vastu
-  </footer>
+  <footer class="footer"><div class="wrap"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">⌘</span> liidese<span>labor</span></a><p>Allajoonitud mõisted avanevad uuel vahekaardil <a href="https://sonaveeb.ee/" target="_blank" rel="noopener noreferrer">Sõnaveebis</a>.</p></div></footer>
 </body>
 </html>
