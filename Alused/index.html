@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="JavaScripti praktiline algkursus. Õpi programmeerimist kasside ja koerte näitel.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src 'self' file:; worker-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>Koodikäpad — JavaScripti algkursus</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="course.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#sisu">Liigu sisu juurde</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#avaleht"><span class="brand-icon" aria-hidden="true">🐾</span>Koodikäpad<span class="brand-dot">.</span></a>
+      <div class="top-right"><span class="js-label"><span>JS</span> JavaScripti algkursus</span><a class="top-link start-link" href="#sissejuhatus">Alusta õppimist</a></div>
+    </div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Kursuse menüü">
+      <div class="side-inner">
+        <div class="side-head">KURSUSE SISU</div>
+        <nav id="nav" aria-label="Õppetükid"></nav>
+        <div class="progress">
+          <div class="progress-caption"><span>Sinu edusammud</span><strong id="progress-text">0 / 7</strong></div>
+          <progress id="progress-bar" value="0" max="7" aria-label="Läbitud õppetükid"></progress>
+        </div>
+      </div>
+    </aside>
+    <main id="sisu" tabindex="-1"></main>
+  </div>
+</body>
+</html>

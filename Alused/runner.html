@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="et"><head><meta charset="utf-8">
+<title>JavaScripti käivituskeskkond</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-j9UIB4jp2GmHWFejpLDnO6T9NOP46CA2Ou7n9RVJ7W4=' 'unsafe-eval'; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<script>(function () {
+  "use strict";
+  const workerSource = "\"use strict\";\n\nself.onmessage = function (event) {\n  const lines = [];\n  const format = value => {\n    if (typeof value === \"string\") return value;\n    if (typeof value === \"object\" && value !== null) {\n      try { return JSON.stringify(value); } catch { return String(value); }\n    }\n    return String(value);\n  };\n  const append = (...values) => {\n    if (lines.length === 100) lines.push(\"Kuvatakse kuni 100 esimest rida.\");\n    if (lines.length >= 100) return;\n    lines.push(values.map(format).join(\" \").slice(0, 4000));\n  };\n  const console = { log: append, info: append, warn: append, error: append };\n  let error;\n  try {\n    new Function(\"console\", '\"use strict\";\\n' + event.data)(console);\n  } catch (problem) {\n    const labels = {\n      SyntaxError: \"Süntaksiviga. Kontrolli sulge, jutumärke ja käskude kirjapilti.\",\n      ReferenceError: \"Nime ei leitud. Kontrolli, kas nimi on deklareeritud ja õigesti kirjutatud.\",\n      TypeError: \"Seda tehet ei saa selle väärtusega teha.\"\n    };\n    error = (labels[problem?.name] || \"Koodi käivitamisel tekkis viga.\") + \"\\n\" + (problem?.message || String(problem));\n  }\n  self.postMessage({ lines, error });\n};\n";
+  window.addEventListener("message", (event) => {
+    if (event.source !== window.parent || typeof event.data !== "string") return;
+    // A file URL serializes its opaque origin as "null", which is not a valid targetOrigin.
+    const parentOrigin = event.origin === "null" ? "*" : event.origin;
+    const send = (result) => window.parent.postMessage(result, parentOrigin);
+    const workerURL = URL.createObjectURL(new Blob([workerSource], { type: "text/javascript" }));
+    try {
+      const worker = new Worker(workerURL);
+      const finish = (result) => {
+        worker.terminate();
+        URL.revokeObjectURL(workerURL);
+        send(result);
+      };
+      worker.onmessage = (message) => finish(message.data);
+      worker.onerror = () => finish({ lines: [], error: "Koodi käivitamine ebaõnnestus." });
+      worker.postMessage(event.data);
+    } catch {
+      URL.revokeObjectURL(workerURL);
+      send({ lines: [], error: "Koodi käivitamine ebaõnnestus." });
+    }
+  }, { once: true });
+  window.parent.postMessage({ ready: true }, "*");
+}());</script></head><body></body></html>
