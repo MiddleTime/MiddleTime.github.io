@@ -31,10 +31,12 @@ main:has(#task){width:96%;max-width:1440px;margin:10px auto}
 #task .signal button:not(.on){color:#aaaebd}
 #task .grid.search{width:min(100%,max(300px,100dvh - 235px),780px)}
 @media(max-width:680px){#task .choices button{font-size:16px;flex-basis:26%}.board.stim.words span{font-size:clamp(10px,2.9vw,18px)}.board.stim.words{grid-template-columns:repeat(3,1fr);height:clamp(285px,calc(100dvh - 398px),650px)}.board.stim.words span:nth-child(-n+2),.board.stim.words span:nth-last-child(-n+2){display:none}.board.stim.words[style*="cols:3"] span{display:grid}.board{gap:4px}.board button{border-radius:7px}}
+#feedback{position:fixed;bottom:6px;left:50%;transform:translateX(-50%);background:#272136;color:white;border:2px solid #ffc08e;padding:9px 16px;border-radius:12px;z-index:10;pointer-events:none;text-align:center;width:max-content;max-width:95%}
+#task .clue{outline:3px solid #c4fa68;outline-offset:-3px;background:#385327;color:white}
 </style>
 <header><span><b style="font-size:26px;vertical-align:middle">◉</b> Tähelepanulabor</span><button class="ghost" id="help" onclick="info.showModal()">ⓘ　Juhend</button></header>
-<dialog id="info"><h3>Kuidas katse käib?</h3><p>Tee kõik kolm vooru samas seadmes. Igas voorus on üheksa taset. Otsi erinevat märki, püüa liikuvat nuppu ja pane proovile oma mälu. Esimeses voorus teateid pole, teises on need sisse lülitatud ja kolmandas valid seaded ise.</p><p>Teated on väljamõeldud. Nende avamine on vabatahtlik. Ava teade, kui tahad seda lugeda. Lugemise ajal ülesande aeg jookseb. Voorude vahel võid puhata.</p><p>Katse lõpus saad tulemused salvestada. Lehe uuesti laadimisel algab katse otsast.</p><button class="primary" onclick="info.close()">Selge</button></dialog>
-<main id="app"></main><button hidden id="toast"></button>
+<dialog id="info"><h3>Kuidas katse käib?</h3><p>Edasi pääsed ainult õige vastusega. Iga kolmanda vea järel ilmub korraks vihje. Tee kõik kolm vooru samas seadmes. Igas voorus on üheksa taset. Otsi erinevat märki, püüa liikuvat nuppu ja pane proovile oma mälu. Esimeses voorus teateid pole, teises on need sisse lülitatud ja kolmandas valid seaded ise.</p><p>Teated on väljamõeldud. Nende avamine on vabatahtlik. Ava teade, kui tahad seda lugeda. Lugemise ajal ülesande aeg jookseb. Voorude vahel võid puhata.</p><p>Katse lõpus saad tulemused salvestada. Lehe uuesti laadimisel algab katse otsast.</p><button class="primary" onclick="info.close()">Selge</button></dialog>
+<div hidden role="status" id="feedback"></div><main id="app"></main><button hidden id="toast"></button>
 <script>
 const $=id=>document.getElementById(id),app=$('app'),toast=$('toast'),titles=['Vaikne voor','Teadete tulv','Minu seaded'],colors=['#c4fa68','#ff997b','#baabff'],desc=['Alusta ilma teadeteta ja mõõda oma tavapärast sooritust.','Lahenda ülesandeid sõnumite ja märguannete keskel.','Vali, millised teated läbi pääsevad, ja võrdle tulemusi.'],icons=['M4 13v6M10 8v16M16 3v26M22 8v16M28 13v6','M6 22h20l-3-5v-6a7 7 0 0 0-14 0v6zM13 26q3 5 6 0M3 10l2-5M29 10l-2-5','M3 8h7m6 0h13M3 23h14m6 0h6M10 8a3 3 0 1 0 6 0a3 3 0 1 0-6 0M17 23a3 3 0 1 0 6 0a3 3 0 1 0-6 0']
 const btn=(t,f)=>'<button class="primary" onclick="'+f+'">'+t+'　→</button>',rand=n=>Math.floor(Math.random()*n)
@@ -48,15 +50,31 @@ function home(){app.innerHTML=`<section><div><span class="tag">●　DIGIOSKUSED
 <div class="row" style="margin:20px 0 4px"><h3>9 taset igas voorus</h3><small>Harjutamiseks vali tase. Rekordit saad teha täisvoorus.</small></div><div class="levels">${names.map((name,i)=>`<button onclick="practice(${i})"><b>0${i+1}</b> ${name}</button>`).join("")}</div><div class="row"><h3>3 vooru</h3><small>Samad 9 taset, erinevad teavitused</small></div><div class="cards">${titles.map((t,i)=>`<article><div class="row"><svg viewBox="0 0 32 32" stroke="${colors[i]}" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="${icons[i]}"/></svg><span class="tag" style="color:${colors[i]}">VOOR 0${i+1}</span></div><h3>${t}</h3><p>${desc[i]}</p></article>`).join('')}</div>${records()}<button class="ghost" onclick="resetScores()">Kustuta rekordid</button><footer>Tulemused jäävad sinu seadmesse.</footer>`}
 const types=['Sõprade sõnumid','Sotsiaalmeedia','Mängud'],msgs=[['Kas tuled pärast trenni?','Kohtume kell viis pargis. Anna teada, kas jõuad!'],['Sinu video kogub hoogu!','Sinu videot on vaadatud juba 1200 korda.'],['Päevapreemia ootab!','Täna saad mängus 50 lisamünti.']]
 function intro(){show(`<span class="tag">VOOR 0${r+1} / 03</span><h2>${titles[r]}</h2><p>${desc[r]}</p>${r===2?'<h3>Milliseid teateid soovid näha?</h3>'+types.map((t,i)=>'<label><input id="c'+i+'" type="checkbox" '+(i===0?'checked':'')+'> '+t+'</label>').join(''):''}${r?'<label><input type="checkbox" id="snd" '+(sound?'checked':'')+'> Teavitusheli</label>':''}<p>Esimesel kolmel tasemel on igaühel kaheksa katset, ülejäänutel neli. Tööta võimalikult täpselt ja kiiresti. Juhiste lugemise aega ei arvestata.</p>${btn('Vaata esimest ülesannet','begin()')}`)}
-let nextType=0;function begin(){nextType=0;allowed=r===0?[]:r===1?[0,1,2]:[0,1,2].filter(i=>$('c'+i).checked);sound=!!$('snd')?.checked;if(sound&&!ctx)ctx=new AudioContext();ctx?.resume();a={miss:0,ms:0,ok:0,shown:0,opened:0,rt:[],settings:allowed.map(i=>types[i]).join(', ')||'Teated väljas',sound};k=0;guide()}
-const names=['Leia erinev märk','Jäta järjestus meelde','Reageeri signaalile'],instructions=['Klõpsa märgil, mis erineb teistest. Märkide arv kasvab 100-st 196-ni. Iga valik viib järgmise katse juurde.','Jälgi, millised nupud süttivad. Järjestuse pikkus kasvab neljast seitsmeni. Kui ilmub „Sinu kord“, klõpsa samadel ruutudel samas järjekorras. Vale valik lõpetab selle katse.','Oota, kuni ühele nupule ilmub „VAJUTA!“. Klõpsa kohe sellel nupul. Liiga varane klõps või vale nupu valimine läheb kirja veana.']
+let nextType=0;function begin(){nextType=0;allowed=r===0?[]:r===1?[0,1,2]:[0,1,2].filter(i=>$('c'+i).checked);sound=!!$('snd')?.checked;if(sound&&!ctx)ctx=new AudioContext();ctx?.resume();a={errors:0,hints:0,miss:0,ms:0,ok:0,shown:0,opened:0,rt:[],settings:allowed.map(i=>types[i]).join(', ')||'Teated väljas',sound};k=0;guide()}
+const names=['Leia erinev märk','Jäta järjestus meelde','Reageeri signaalile'],instructions=['Klõpsa märgil, mis erineb teistest. Märkide arv kasvab 100-st 196-ni. Edasi pääsed ainult õige vastusega.','Jälgi, millised nupud süttivad. Järjestuse pikkus kasvab neljast seitsmeni. Kui ilmub „Sinu kord“, klõpsa samadel ruutudel samas järjekorras. Eksimuse korral näed sama järjestust uuesti.','Oota, kuni ühele nupule ilmub „VAJUTA!“. Klõpsa kohe sellel nupul. Liiga varane klõps või vale nupu valimine läheb kirja veana.']
 function guide(){show('<span class="tag">'+(training?'HARJUTUS':'VOOR 0'+(r+1))+'　 /　 TASE '+(k+1)+' / 9</span><h2>'+names[k]+'</h2><p>'+instructions[k]+'</p>'+btn('Alusta','run()')+(training?' <button onclick="backHome()">Avalehele</button>':''))}
 function notify(){clearTimeout(hide);if(!allowed.length)return;let i=nextType++%3;if(!allowed.includes(i))return;a.shown++;toast.hidden=false;toast.textContent=types[i]+' · '+msgs[i][0];toast.onclick=()=>{a.opened++;toast.textContent=msgs[i][1]+'　×';toast.onclick=()=>toast.hidden=true};if(sound){let o=ctx.createOscillator(),g=ctx.createGain();g.gain.value=.04;o.frequency.value=740;o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.12)}hide=setTimeout(()=>toast.hidden=true,2700)}
 function run(){n=0;active=true;$('help').disabled=true;start=performance.now();timer=setInterval(notify,4000);trial()}
-function trial(){show(`<div class="row"><span class="tag">${training?'HARJUTUS':'VOOR 0'+(r+1)+'/03'} · TASE ${k+1}/9</span><small id="attempt">Katse ${n+1} / ${k<3?8:4}</small></div><progress id="progress" max="${k<3?8:4}" value="${n}"></progress><div class="center"><h3>${names[k]}</h3><div id="task"></div></div>`)
+let errors=0,locked=false
+function retry(target,after,message,second){
+if(locked||!active)return
+locked=true
+errors++;a.errors++
+let hint=errors%3===0,box=$('feedback'),task=$('task')
+task.inert=true
+if(hint){a.hints++;target?.classList.add('clue');second?.classList.add('clue')}
+box.textContent=hint?(message||'Vihje: vaata esiletõstetud vastust.'):(k===1?'Proovi uuesti. Jälgi sama järjestust.':k===2?'Oota märguannet ja klõpsa õigel nupul.':'Proovi uuesti!')+' · Vigu: '+errors
+box.hidden=false
+setTimeout(()=>{
+box.hidden=true;task.inert=false
+target?.classList.remove('clue');second?.classList.remove('clue')
+locked=false;after?.()
+},hint?1050:650)
+}
+function trial(replay=false){if(!replay)errors=0;show(`<div class="row"><span class="tag">${training?'HARJUTUS':'VOOR 0'+(r+1)+'/03'} · TASE ${k+1}/9</span><small id="attempt">Katse ${n+1} / ${k<3?8:4}</small></div><progress id="progress" max="${k<3?8:4}" value="${n}"></progress><div class="center"><h3>${names[k]}</h3><div id="task"></div></div>`)
 let task=$('task');if(k>=3)return extra(task)
 if(k===0){let size=[10,10,11,11,12,12,13,14][n],j=rand(size*size),pair=['OQ','EF','CG','PR','NM','VU','DB','HK'][n];task.innerHTML='<div class="grid search" style="--side:'+size+';grid-template-columns:repeat(var(--side),minmax(0,1fr))">'+Array.from({length:size*size},(_,i)=>'<button onclick="finish('+(i===j)+')">'+pair[+(i===j)]+'</button>').join('')+'</div>'}
-if(k===1){let side=n<4?4:5;seq=[];while(seq.length<4+Math.floor(n/2)){let x=rand(side*side);if(x!==seq.at(-1))seq.push(x)}pos=0;task.innerHTML='<p id="hint">Jälgi järjestust</p><div class="board" style="--cols:'+side+'">'+Array.from({length:side*side},(_,i)=>'<button disabled id="s'+i+'" onclick="pick('+i+')">'+(i+1)+'</button>').join('')+'</div>';seq.forEach((v,i)=>{setTimeout(()=>$('s'+v).className='on',400+i*680);setTimeout(()=>$('s'+v).className='',900+i*680)});setTimeout(()=>{$('hint').textContent='Sinu kord';document.querySelectorAll('.board button').forEach(b=>b.disabled=false)},400+seq.length*680)}
+if(k===1){let side=n<4?4:5;if(!replay)seq=[];while(seq.length<4+Math.floor(n/2)){let x=rand(side*side);if(x!==seq.at(-1))seq.push(x)}pos=0;task.innerHTML='<p id="hint">Jälgi järjestust</p><div class="board" style="--cols:'+side+'">'+Array.from({length:side*side},(_,i)=>'<button disabled id="s'+i+'" onclick="pick('+i+')">'+(i+1)+'</button>').join('')+'</div>';seq.forEach((v,i)=>{setTimeout(()=>$('s'+v).className='on',400+i*680);setTimeout(()=>$('s'+v).className='',900+i*680)});setTimeout(()=>{$('hint').textContent='Sinu kord';document.querySelectorAll('.board button').forEach(b=>b.disabled=false)},400+seq.length*680)}
 if(k===2){
 let cols=3+Math.floor(n/3),total=cols*(cols-1),index=rand(total)
 ready=false
@@ -65,23 +83,29 @@ delay=setTimeout(()=>{let b=$('go'+index);b.className='on';b.textContent='VAJUTA
 }}
 function pick(i){if(i!==seq[pos])return finish(false);pos++;$('hint').textContent='Sinu kord · '+pos+' / '+seq.length;if(pos===seq.length)finish(true)}
 function react(i,index){clearTimeout(delay);ready=ready&&i===index;if(ready)a.rt.push(performance.now()-signal);finish(ready)}
-function finish(ok){if(!active)return;active=false;a.ok+=+ok;a.ms+=performance.now()-start;clearInterval(timer);clearTimeout(hide);toast.hidden=true;show('<h2 class="center">'+(ok?'✓ Õige!':'Vale vastus')+'</h2>');setTimeout(()=>{if(++n<(k<3?8:4)){active=true;start=performance.now();timer=setInterval(notify,4000);if(n%3===1)notify();trial()}else{$('help').disabled=false;if(training){show('<h2>'+names[k]+'</h2><p>'+(k===3?'Tabamusi: 16 / 16 · Mööda: '+a.miss:'Õigeid vastuseid: '+a.ok+' / '+n)+' · Aeg: '+(a.ms/1000).toFixed(1).replace('.',',')+' s</p>'+btn('Harjuta uuesti','practice(k)')+' <button onclick="backHome()">Avalehele</button>');return}if(++k<9)guide();else{res.push(a);record();r++;show('<h2>Voor on lõppenud</h2>'+(fresh?'<b>★ Uus rekord!</b>':'')+'<p>'+a.ok+' õiget vastust 48-st · '+Math.round(a.ms/1000)+' s</p>'+records()+'<p>Puhka veidi ja suuna pilk ekraanilt kaugemale.</p>'+btn(r===3?'Vaata tulemusi':'Järgmine voor',r===3?'report()':'intro()'))}}},550)}
-function report(){let rows=[['Aeg (s)',x=>(x.ms/1000).toFixed(1).replace('.',',')],['Õigeid vastuseid',x=>x.ok+'/48'],['Mööda klõpsatud (nupp)',x=>x.miss],['Vigu',x=>48-x.ok],['Täpsus',x=>Math.round(x.ok/48*100)+'%'],['Reaktsiooniaeg (ms)',x=>x.rt.length?Math.round(x.rt.reduce((a,b)=>a+b)/x.rt.length):'–'],['Teateid',x=>x.shown],['Avatud teateid',x=>x.opened]]
-show('<span class="tag">KATSE LÕPETATUD</span><h2>Sinu tulemused</h2><table><tr><th>Näitaja</th><th>Vaikne</th><th>Teated</th><th>Minu valik</th></tr>'+rows.map(([t,f])=>'<tr><td>'+t+'</td>'+res.map(x=>'<td>'+f(x)+'</td>').join('')+'</tr>').join('')+'</table><p>Kolmanda vooru valik: '+a.settings+'. Heli oli '+(sound?'sees':'väljas')+'.</p><small>Aeg sisaldab signaali ootamist ja järjestuste näitamist. Keskmine reaktsiooniaeg arvestab ainult õigeid katseid. Avatud teadete arv näitab klõpse, mitte kõiki tähelepanu hajumise hetki.</small>'+records()+'<h3>Mida märkasid?</h3><p>Teate lugemisel liigub tähelepanu ülesandelt sõnumile. Tagasi pöördudes võib kuluda aega, et meenutada, kus pooleli jäid. Ka harjutamine, väsimus ja juhuslikud ooteajad võivad tulemust mõjutada. Üks katse ei tõesta põhjuslikku seost.</p><p>Võrdle kiirust ja täpsust. Millises voorus tegid kõige vähem vigu? Millised teated jätaksid õppimise ajaks sisse ja miks? Kavanda järgmine õppimisperiood koos pausiga.</p><textarea id="note" rows="5" placeholder="Kirjuta oma tähelepanekud siia…"></textarea><div id="copy" style="white-space:pre-wrap"></div><footer class="row"><button class="primary" onclick="save()">Prindi või salvesta PDF-ina</button><button onclick="if(confirm(&quot;Kas kustutada tulemused ja alustada uuesti?&quot;)){r=0;res=[];home();scrollTo(0,0)}">Alusta uuesti</button></footer>')}
+function finish(ok){if(!active||locked)return
+if(!ok){
+if(k===1)return retry(null,()=>trial(true),'Järjestus: '+seq.map(x=>x+1).join(' → '))
+if(k===2)return retry(null,()=>trial(true),'Vihje: oota rohelist nuppu „VAJUTA!“')
+return retry($('task').querySelector('button[onclick="finish(true)"]'))
+}
+active=false;a.ok+=Number(errors===0);a.ms+=performance.now()-start;clearInterval(timer);clearTimeout(hide);toast.hidden=true;show('<h2 class="center">'+(ok?'✓ Õige!':'Vale vastus')+'</h2>');setTimeout(()=>{if(++n<(k<3?8:4)){active=true;start=performance.now();timer=setInterval(notify,4000);if(n%3===1)notify();trial()}else{$('help').disabled=false;if(training){show('<h2>'+names[k]+'</h2><p>'+(k===3?'Tabamusi: 16 / 16 · Mööda: '+a.miss:'Vigadeta katseid: '+a.ok+' / '+n)+' · Vigu: '+a.errors+' · Vihjeid: '+a.hints+' · Aeg: '+(a.ms/1000).toFixed(1).replace('.',',')+' s</p>'+btn('Harjuta uuesti','practice(k)')+' <button onclick="backHome()">Avalehele</button>');return}if(++k<9)guide();else{res.push(a);record();r++;show('<h2>Voor on lõppenud</h2>'+(fresh?'<b>★ Uus rekord!</b>':'')+'<p>'+a.ok+' vigadeta katset 48-st · '+Math.round(a.ms/1000)+' s</p>'+records()+'<p>Puhka veidi ja suuna pilk ekraanilt kaugemale.</p>'+btn(r===3?'Vaata tulemusi':'Järgmine voor',r===3?'report()':'intro()'))}}},550)}
+function report(){let rows=[['Aeg (s)',x=>(x.ms/1000).toFixed(1).replace('.',',')],['Vigadeta katseid',x=>x.ok+'/48'],['Mööda klõpsatud (nupp)',x=>x.miss],['Vigu kokku',x=>x.errors],['Vihjeid',x=>x.hints],['Vigadeta katsete osakaal',x=>Math.round(x.ok/48*100)+'%'],['Reaktsiooniaeg (ms)',x=>x.rt.length?Math.round(x.rt.reduce((a,b)=>a+b)/x.rt.length):'–'],['Teateid',x=>x.shown],['Avatud teateid',x=>x.opened]]
+show('<span class="tag">KATSE LÕPETATUD</span><h2>Sinu tulemused</h2><table><tr><th>Näitaja</th><th>Vaikne</th><th>Teated</th><th>Minu valik</th></tr>'+rows.map(([t,f])=>'<tr><td>'+t+'</td>'+res.map(x=>'<td>'+f(x)+'</td>').join('')+'</tr>').join('')+'</table><p>Kolmanda vooru valik: '+a.settings+'. Heli oli '+(sound?'sees':'väljas')+'.</p><small>Kõik 48 katset on läbitud. Iga sobimatu kaardipaar ja möödaklõps läheb kirja veana. Aeg sisaldab signaali ootamist ja järjestuste näitamist. Keskmine reaktsiooniaeg arvestab ainult õigeid katseid. Avatud teadete arv näitab klõpse, mitte kõiki tähelepanu hajumise hetki.</small>'+records()+'<h3>Mida märkasid?</h3><p>Teate lugemisel liigub tähelepanu ülesandelt sõnumile. Tagasi pöördudes võib kuluda aega, et meenutada, kus pooleli jäid. Ka harjutamine, väsimus ja juhuslikud ooteajad võivad tulemust mõjutada. Üks katse ei tõesta põhjuslikku seost.</p><p>Võrdle kiirust ja täpsust. Millises voorus tegid kõige vähem vigu? Millised teated jätaksid õppimise ajaks sisse ja miks? Kavanda järgmine õppimisperiood koos pausiga.</p><textarea id="note" rows="5" placeholder="Kirjuta oma tähelepanekud siia…"></textarea><div id="copy" style="white-space:pre-wrap"></div><footer class="row"><button class="primary" onclick="save()">Prindi või salvesta PDF-ina</button><button onclick="if(confirm(&quot;Kas kustutada tulemused ja alustada uuesti?&quot;)){r=0;res=[];home();scrollTo(0,0)}">Alusta uuesti</button></footer>')}
 function save(){$('copy').textContent=$('note').value;window.print();$('copy').textContent=''}
-function resetScores(){if(confirm('Kas kustutada selle brauseri rekordid?')){book={};try{localStorage.removeItem('lab.records.5')}catch{}home()}}
+function resetScores(){if(confirm('Kas kustutada selle brauseri rekordid?')){book={};try{localStorage.removeItem('lab.records.6')}catch{}home()}}
 names.push('Püüa nupp kinni','Mis värvi on kiri?','Leia paarid','Järjesta arvud','Kuhu näitab keskmine nool?','Loenda kujundeid')
-instructions.push('Igal katsel tuleb nuppu tabada neli korda, kokku 16 korda. Pärast iga tabamust hüppab nupp kohe uude kohta. Kui klõpsad mööda, liigub nupp aeglasemalt.','Vali valge raamiga sõna kirja värv. Sõna tähendus võib sind eksitada.','Ava kaks kaarti korraga ja leia kõik paarid. Neljal katsel on vastavalt 6, 8, 12 ja 15 paari. Mida vähem käike, seda parem.','Klõpsa arvudel väikseimast suurimani. Vale valik lõpetab katse.','Vali keskmise noole suund. Ära lase teistel nooltel end segada.','Loe kokku ainult nimetatud kujundid ja vali õige arv.')
+instructions.push('Igal katsel tuleb nuppu tabada neli korda, kokku 16 korda. Pärast iga tabamust hüppab nupp kohe uude kohta. Kui klõpsad mööda, liigub nupp aeglasemalt.','Vali valge raamiga sõna kirja värv. Sõna tähendus võib sind eksitada.','Ava kaks kaarti korraga ja leia kõik paarid. Neljal katsel on vastavalt 6, 8, 12 ja 15 paari. Mida vähem käike, seda parem.','Klõpsa arvudel väikseimast suurimani. Kui eksid, jätka väikseimast valimata arvust.','Vali keskmise noole suund. Ära lase teistel nooltel end segada.','Loe kokku ainult nimetatud kujundid ja vali õige arv.')
 let training=false;function practice(i){training=true;r=0;begin();k=i;guide()}function backHome(){training=false;r=0;res=[];home();scrollTo(0,0)}
 let jump,miss,book={},fresh=false,stored=true
-try{book=JSON.parse(localStorage.getItem('lab.records.5'))||{}}catch{stored=false}
+try{book=JSON.parse(localStorage.getItem('lab.records.6'))||{}}catch{stored=false}
 function record(){
-let old=book[r],x={ok:a.ok,time:Math.round(a.ms),miss:a.miss}
-fresh=!old||x.ok>old.ok||x.ok===old.ok&&x.time<old.time
+let old=book[r],x={errors:a.errors,ok:a.ok,time:Math.round(a.ms),miss:a.miss}
+fresh=!old||x.ok>old.ok||x.ok===old.ok&&(x.errors<old.errors||x.errors===old.errors&&x.time<old.time)
 if(fresh)book[r]=x
-try{localStorage.setItem('lab.records.5',JSON.stringify(book))}catch{stored=false}
+try{localStorage.setItem('lab.records.6',JSON.stringify(book))}catch{stored=false}
 }
-function records(){return '<h3>Voorude rekordid</h3>'+titles.map((t,i)=>'<div class="row"><span>'+t+'</span><b>'+(book[i]?book[i].ok+'/48 · '+(book[i].time/1000).toFixed(2).replace('.',',')+' s':'–')+'</b></div>').join('')+'<p><small>Esmalt loeb õigete vastuste arv, viigi korral kiirus. '+(stored?'Rekordid salvestatakse selles brauseris.':'Rekordid säilivad ainult lehe sulgemiseni.')+'</small></p>'}
+function records(){return '<h3>Voorude rekordid</h3>'+titles.map((t,i)=>'<div class="row"><span>'+t+'</span><b>'+(book[i]?book[i].ok+'/48 · Vigu: '+book[i].errors+' · '+(book[i].time/1000).toFixed(2).replace('.',',')+' s':'–')+'</b></div>').join('')+'<p><small>Esmalt loeb vigadeta katsete arv, viigi korral vigade väiksem arv ja seejärel kiirus. '+(stored?'Rekordid salvestatakse selles brauseris.':'Rekordid säilivad ainult lehe sulgemiseni.')+'</small></p>'}
 function mix(arr){for(let i=arr.length-1;i;i--){let j=rand(i+1);[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
 function extra(task){
 const choices=(arr,correct)=>'<div class="choices">'+arr.map(x=>'<button onclick="finish('+(x===correct)+')">'+x+'</button>').join('')+'</div>'
@@ -104,17 +128,17 @@ $('progress').value=n*4+hits
 $('count').textContent='Tabamusi: '+hits+' / 4 · Kokku: '+(n*4+hits)+' / 16 · Mööda: '+a.miss
 }
 area.onclick=e=>{
-if(!active)return
+if(!active||locked)return
 clearTimeout(jump)
 if(e.target===target){
 hops=0
 if(++hits===4){
 if(n===3)return finish(true)
-n++;a.ok++;hits=0;miss=0
+n++;a.ok+=Number(errors===0);errors=0;hits=0;miss=0
 }
 count();move()
 }else{
-miss++;a.miss++;count();jump=setTimeout(move,Math.min(3000,1300+400*miss))
+miss++;a.miss++;count();retry(target,()=>{jump=setTimeout(move,Math.min(3000,1300+400*miss))},'Vihje: nupp püsib nüüd veidi kauem paigal.')
 }
 }
 count();move()
@@ -136,10 +160,12 @@ let matched=first.textContent===b.textContent
 if(matched)pairs++
 $('moves').textContent='Paare: '+pairs+' / '+goal+' · Käike: '+moves
 if(matched){first.className=b.className='found';first=null;if(pairs===goal)finish(true)}
-else{busy=true;setTimeout(()=>{for(let v of [first,b]){v.textContent='?';v.disabled=false;v.className=''}first=null;busy=false},650)}})}
+else{busy=true
+let buttons=Array.from(task.querySelectorAll('button')),mate=buttons.find((v,j)=>v!==first&&cards[j]===first.textContent)
+retry(first,()=>{for(let v of [first,b]){v.textContent='?';v.disabled=false;v.className=''}first=null;busy=false},'Vihje: need kaks kaarti moodustavad paari.',mate)}})}
 if(k===6){let numbers=mix(Array.from({length:90},(_,i)=>10+i)).slice(0,[12,16,20,25][n]),sorted=[...numbers].sort()
 task.innerHTML='<div class="board" style="--cols:'+(n<2?4:5)+'">'+numbers.map(x=>'<button>'+x+'</button>').join('')+'</div>'
-task.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(numbers[i]!==sorted.shift())return finish(false);b.disabled=true;b.className='on';if(!sorted.length)finish(true)})}
+task.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(locked||b.disabled)return;if(numbers[i]!==sorted[0])return retry(task.querySelectorAll("button")[numbers.indexOf(sorted[0])]);sorted.shift();b.disabled=true;b.className='on';if(!sorted.length)finish(true)})}
 if(k===7){
 let arrows=['←','→','↑','↓'],key=arrows[rand(4)],cols=[5,7,9,11][n],total=cols*(n<2?5:7)
 task.innerHTML='<div class="board stim" style="--cols:'+cols+'">'+Array.from({length:total},(_,i)=>'<span>'+(i===Math.floor(total/2)?key:arrows[rand(4)])+'</span>').join('')+'</div>'+choices(arrows,key).replace('choices','choices arrows')
