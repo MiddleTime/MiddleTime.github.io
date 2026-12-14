@@ -1,0 +1,153 @@
+<!doctype html><html lang="et"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tähelepanulabor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101116;color:#f6f6fa;font:17px/1.5 Arial,sans-serif;--g:#c4fa68;--m:#afb1be}header,section,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}header{height:82px;border-bottom:1px solid #303138;padding:0 max(5%,(100% - 1120px)/2);font-weight:bold;font-size:21px;letter-spacing:-.7px}main{width:min(90%,1120px);margin:38px auto}button,select{cursor:pointer;background:#282932;color:inherit;border:1px solid #41424b;border-radius:12px;padding:13px 20px;font:bold 16px Arial}button:hover{filter:brightness(1.19);border-color:white}button:disabled{opacity:.55;cursor:default}.primary{background:var(--g);color:#111411;border:none;padding:18px 26px}.ghost{background:transparent;font-size:15px}p,small{color:var(--m)}p{max-width:620px}h1,h2,h3{letter-spacing:-.045em;line-height:1.07;margin:18px 0}h1{font-size:clamp(42px,5.25vw,76px)}h2{font-size:clamp(28px,4vw,46px)}h3{font-size:24px}b{color:var(--g)}label{display:block;margin:14px 0}input{accent-color:var(--g);width:19px;height:19px;vertical-align:middle}.tag{font:bold 13px monospace;letter-spacing:1.6px;color:var(--g)}section,article,.panel,dialog{background:#1b1c23;border:1px solid #32333d;border-radius:23px;padding:28px}section{position:relative;overflow:hidden;padding:5%;background:radial-gradient(ellipse at 82% 55%,#353153,transparent 52%),#1b1c23}section>div{z-index:1;width:58%}section p{max-width:480px;font-size:18px;margin:22px 0 30px}svg.art{position:absolute;width:47%;right:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}article p{margin:0;font-size:16px}article svg{width:42px;height:42px}.panel{max-width:800px;margin:auto}.center{text-align:center}.center p{margin:16px auto}dialog{color:white;width:min(92%,540px)}dialog::backdrop{background:#07080ccc}#toast{position:fixed;right:12px;top:10px;background:#eeeaff;color:#231f33;z-index:5;box-shadow:0 12px 40px #0006;max-width:90%;text-align:left}.grid{display:grid;gap:7px;margin:24px auto;width:min(100%,480px)}.grid button{padding:0;aspect-ratio:1;font-size:26px}.on{background:var(--g);color:#121319}progress{accent-color:var(--g);width:100%}td,th{text-align:left;padding:12px 5px;border-bottom:1px solid #393944}table{width:100%;font-size:clamp(13px,2vw,17px)}textarea{width:100%;font:inherit;background:#101116;color:white;padding:12px;border-radius:10px}footer{margin:26px 0;color:var(--m);font-size:14px}.row{flex-wrap:wrap}@media(max-width:740px){.cards{grid-template-columns:1fr}section{display:block;padding:25px}section>div{width:100%}svg.art{position:relative;width:80%;display:block;margin:0 auto -20px}header{font-size:17px}.panel{padding:16px}.ghost{padding:10px}main{margin:20px auto}}@media print{button,header,footer,textarea{display:none}*{color:black!important;background:white!important}.panel{border:0}main{width:100%;margin:0}}
+@media print{footer{display:none!important}}
+.panel{max-width:900px}.grid button{min-width:0}#arena{position:relative;height:clamp(230px,44vh,440px);background:radial-gradient(#393b47 1px,transparent 1px) #14151b;background-size:19px 19px;border-radius:16px;touch-action:manipulation}#catch{position:absolute;width:112px;height:58px;font-size:19px}.choices{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}.choices button{font-size:21px;min-width:68px}@media(max-width:550px){.grid{gap:4px}.grid button{font-size:19px;border-radius:8px}}@media(max-height:780px) and (min-width:760px){main{margin:12px auto}.panel{padding:16px}.grid{margin:10px auto}header{height:58px}.panel h3{margin:10px 0}}
+
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(305px,100%),1fr));gap:10px;margin-bottom:16px}.levels button{text-align:left;padding:17px 12px;font-size:15px}.levels b{margin-right:8px;font-family:monospace}
+.grid.search{width:min(100%,max(300px,100dvh - 312px),660px);gap:clamp(2px,.35vw,5px);container-type:inline-size;margin:10px auto 0}.grid.search button{border-radius:5px;font-size:clamp(12px,calc(56cqw / var(--side)),29px);line-height:1;min-width:0}
+
+main:has(#arena){width:96%;max-width:1600px;margin:10px auto}
+.panel:has(#arena){max-width:none;padding:14px}
+.panel:has(#arena) h3,#count{margin:5px auto}
+#arena{height:clamp(280px,calc(100dvh - 268px),920px);overflow:hidden}
+#catch{left:calc((100% - 112px)*var(--x));top:calc((100% - 58px)*var(--y));user-select:none}
+
+main:has(#task){width:96%;max-width:1440px;margin:10px auto}
+.panel:has(#task){max-width:none;padding:14px}
+.panel:has(#task) h3,#task p{margin:6px auto}
+.board{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(4px,.7vw,12px);height:clamp(285px,calc(100dvh - 282px),780px);margin:10px auto 0;max-width:1200px}
+.board button{padding:0;min-width:0;font-size:clamp(20px,min(4vw,5vh),46px);touch-action:manipulation}
+.board button.on:disabled{opacity:1}.board .found:disabled{background:#263a32;color:#b1e6bf;opacity:.85;border-color:#48795a}
+.board button:disabled:not(.on):not(.found){opacity:.7}
+.board span{line-height:1;min-height:0;display:grid;place-items:center;background:#23252e;border-radius:6px;font-size:clamp(17px,min(4vw,3.8vh),43px)}
+.board.stim{height:clamp(215px,calc(100dvh - 358px),670px);gap:3px;margin:8px auto 14px}
+.board.stim.words span{font-size:clamp(12px,min(3.2vw,4vh),36px);font-weight:bold}
+.board.stim .focus{outline:2px solid white;outline-offset:-2px;background:#101116}
+#task .choices button{flex:1;min-width:68px;padding:15px 4px}
+#task .choices{max-width:1200px;margin:auto;gap:7px}
+#task .choices.arrows button{font-size:32px;padding:6px}
+#task .signal button{font-size:clamp(12px,2vw,26px)}
+#task .signal button:not(.on){color:#aaaebd}
+#task .grid.search{width:min(100%,max(300px,100dvh - 235px),780px)}
+@media(max-width:680px){#task .choices button{font-size:16px;flex-basis:26%}.board.stim.words span{font-size:clamp(10px,2.9vw,18px)}.board.stim.words{grid-template-columns:repeat(3,1fr);height:clamp(285px,calc(100dvh - 398px),650px)}.board.stim.words span:nth-child(-n+2),.board.stim.words span:nth-last-child(-n+2){display:none}.board.stim.words[style*="cols:3"] span{display:grid}.board{gap:4px}.board button{border-radius:7px}}
+</style>
+<header><span><b style="font-size:26px;vertical-align:middle">◉</b> Tähelepanulabor</span><button class="ghost" id="help" onclick="info.showModal()">ⓘ　Juhend</button></header>
+<dialog id="info"><h3>Kuidas katse käib?</h3><p>Tee kõik kolm vooru samas seadmes. Igas voorus on üheksa taset. Otsi erinevat märki, püüa liikuvat nuppu ja pane proovile oma mälu. Esimeses voorus teateid pole, teises on need sisse lülitatud ja kolmandas valid seaded ise.</p><p>Teated on väljamõeldud. Nende avamine on vabatahtlik. Ava teade, kui tahad seda lugeda. Lugemise ajal ülesande aeg jookseb. Voorude vahel võid puhata.</p><p>Katse lõpus saad tulemused salvestada. Lehe uuesti laadimisel algab katse otsast.</p><button class="primary" onclick="info.close()">Selge</button></dialog>
+<main id="app"></main><button hidden id="toast"></button>
+<script>
+const $=id=>document.getElementById(id),app=$('app'),toast=$('toast'),titles=['Vaikne voor','Teadete tulv','Minu seaded'],colors=['#c4fa68','#ff997b','#baabff'],desc=['Alusta ilma teadeteta ja mõõda oma tavapärast sooritust.','Lahenda ülesandeid sõnumite ja märguannete keskel.','Vali, millised teated läbi pääsevad, ja võrdle tulemusi.'],icons=['M4 13v6M10 8v16M16 3v26M22 8v16M28 13v6','M6 22h20l-3-5v-6a7 7 0 0 0-14 0v6zM13 26q3 5 6 0M3 10l2-5M29 10l-2-5','M3 8h7m6 0h13M3 23h14m6 0h6M10 8a3 3 0 1 0 6 0a3 3 0 1 0-6 0M17 23a3 3 0 1 0 6 0a3 3 0 1 0-6 0']
+const btn=(t,f)=>'<button class="primary" onclick="'+f+'">'+t+'　→</button>',rand=n=>Math.floor(Math.random()*n)
+let r=0,k,n,res=[],a,start,timer,hide,delay,active,allowed=[],sound=false,ctx,seq,pos,signal,ready
+function show(html){app.innerHTML='<div class="panel">'+html+'</div>';scrollTo(0,0)}
+function home(){app.innerHTML=`<section><div><span class="tag">●　DIGIOSKUSED　 /　 KATSE 01</span><h1>Kui hästi sa<br><b>keskendud?</b></h1><p>Pane proovile oma tähelepanu, mälu ja reaktsioonikiirus. Sind ootab 3 vooru, igas voorus 9 taset.</p>${btn('Alusta katset','intro()')}</div>
+<svg class="art" viewBox="0 0 500 400" fill="none"><defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#b9acff" opacity=".32"/></pattern></defs><circle cx="250" cy="200" r="192" fill="url(#dots)"/>
+<g stroke="#ad9df6" opacity=".65">${[0,35,70,105,140].map(x=>'<ellipse cx="250" cy="200" rx="191" ry="104" transform="rotate('+x+' 250 200)"/>').join('')}</g>
+<g transform="rotate(-12 250 200)"><path d="M66 200Q250 -6 434 200Q250 406 66 200" fill="#c6baff" stroke="#13131a" stroke-width="7"/><circle cx="250" cy="200" r="101" fill="#c4fa68" stroke="#13131a" stroke-width="7"/><circle cx="250" cy="200" r="62" fill="#14141b"/><circle cx="277" cy="167" r="19" fill="white"/><circle cx="224" cy="222" r="7" fill="#c4fa68"/></g>
+<path d="M110 32q0 45 45 45q-45 0-45 45q0-45-45-45q45 0 45-45M407 252q0 40 40 40q-40 0-40 40q0-40-40-40q40 0 40-40" fill="#c4fa68"/><circle cx="388" cy="74" r="14" fill="#ff997b"/><circle cx="130" cy="328" r="9" fill="#ff997b"/></svg></section>
+<div class="row" style="margin:20px 0 4px"><h3>9 taset igas voorus</h3><small>Harjutamiseks vali tase. Rekordit saad teha täisvoorus.</small></div><div class="levels">${names.map((name,i)=>`<button onclick="practice(${i})"><b>0${i+1}</b> ${name}</button>`).join("")}</div><div class="row"><h3>3 vooru</h3><small>Samad 9 taset, erinevad teavitused</small></div><div class="cards">${titles.map((t,i)=>`<article><div class="row"><svg viewBox="0 0 32 32" stroke="${colors[i]}" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="${icons[i]}"/></svg><span class="tag" style="color:${colors[i]}">VOOR 0${i+1}</span></div><h3>${t}</h3><p>${desc[i]}</p></article>`).join('')}</div>${records()}<button class="ghost" onclick="resetScores()">Kustuta rekordid</button><footer>Tulemused jäävad sinu seadmesse.</footer>`}
+const types=['Sõprade sõnumid','Sotsiaalmeedia','Mängud'],msgs=[['Kas tuled pärast trenni?','Kohtume kell viis pargis. Anna teada, kas jõuad!'],['Sinu video kogub hoogu!','Sinu videot on vaadatud juba 1200 korda.'],['Päevapreemia ootab!','Täna saad mängus 50 lisamünti.']]
+function intro(){show(`<span class="tag">VOOR 0${r+1} / 03</span><h2>${titles[r]}</h2><p>${desc[r]}</p>${r===2?'<h3>Milliseid teateid soovid näha?</h3>'+types.map((t,i)=>'<label><input id="c'+i+'" type="checkbox" '+(i===0?'checked':'')+'> '+t+'</label>').join(''):''}${r?'<label><input type="checkbox" id="snd" '+(sound?'checked':'')+'> Teavitusheli</label>':''}<p>Esimesel kolmel tasemel on igaühel kaheksa katset, ülejäänutel neli. Tööta võimalikult täpselt ja kiiresti. Juhiste lugemise aega ei arvestata.</p>${btn('Vaata esimest ülesannet','begin()')}`)}
+let nextType=0;function begin(){nextType=0;allowed=r===0?[]:r===1?[0,1,2]:[0,1,2].filter(i=>$('c'+i).checked);sound=!!$('snd')?.checked;if(sound&&!ctx)ctx=new AudioContext();ctx?.resume();a={miss:0,ms:0,ok:0,shown:0,opened:0,rt:[],settings:allowed.map(i=>types[i]).join(', ')||'Teated väljas',sound};k=0;guide()}
+const names=['Leia erinev märk','Jäta järjestus meelde','Reageeri signaalile'],instructions=['Klõpsa märgil, mis erineb teistest. Märkide arv kasvab 100-st 196-ni. Iga valik viib järgmise katse juurde.','Jälgi, millised nupud süttivad. Järjestuse pikkus kasvab neljast seitsmeni. Kui ilmub „Sinu kord“, klõpsa samadel ruutudel samas järjekorras. Vale valik lõpetab selle katse.','Oota, kuni ühele nupule ilmub „VAJUTA!“. Klõpsa kohe sellel nupul. Liiga varane klõps või vale nupu valimine läheb kirja veana.']
+function guide(){show('<span class="tag">'+(training?'HARJUTUS':'VOOR 0'+(r+1))+'　 /　 TASE '+(k+1)+' / 9</span><h2>'+names[k]+'</h2><p>'+instructions[k]+'</p>'+btn('Alusta','run()')+(training?' <button onclick="backHome()">Avalehele</button>':''))}
+function notify(){clearTimeout(hide);if(!allowed.length)return;let i=nextType++%3;if(!allowed.includes(i))return;a.shown++;toast.hidden=false;toast.textContent=types[i]+' · '+msgs[i][0];toast.onclick=()=>{a.opened++;toast.textContent=msgs[i][1]+'　×';toast.onclick=()=>toast.hidden=true};if(sound){let o=ctx.createOscillator(),g=ctx.createGain();g.gain.value=.04;o.frequency.value=740;o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.12)}hide=setTimeout(()=>toast.hidden=true,2700)}
+function run(){n=0;active=true;$('help').disabled=true;start=performance.now();timer=setInterval(notify,4000);trial()}
+function trial(){show(`<div class="row"><span class="tag">${training?'HARJUTUS':'VOOR 0'+(r+1)+'/03'} · TASE ${k+1}/9</span><small id="attempt">Katse ${n+1} / ${k<3?8:4}</small></div><progress id="progress" max="${k<3?8:4}" value="${n}"></progress><div class="center"><h3>${names[k]}</h3><div id="task"></div></div>`)
+let task=$('task');if(k>=3)return extra(task)
+if(k===0){let size=[10,10,11,11,12,12,13,14][n],j=rand(size*size),pair=['OQ','EF','CG','PR','NM','VU','DB','HK'][n];task.innerHTML='<div class="grid search" style="--side:'+size+';grid-template-columns:repeat(var(--side),minmax(0,1fr))">'+Array.from({length:size*size},(_,i)=>'<button onclick="finish('+(i===j)+')">'+pair[+(i===j)]+'</button>').join('')+'</div>'}
+if(k===1){let side=n<4?4:5;seq=[];while(seq.length<4+Math.floor(n/2)){let x=rand(side*side);if(x!==seq.at(-1))seq.push(x)}pos=0;task.innerHTML='<p id="hint">Jälgi järjestust</p><div class="board" style="--cols:'+side+'">'+Array.from({length:side*side},(_,i)=>'<button disabled id="s'+i+'" onclick="pick('+i+')">'+(i+1)+'</button>').join('')+'</div>';seq.forEach((v,i)=>{setTimeout(()=>$('s'+v).className='on',400+i*680);setTimeout(()=>$('s'+v).className='',900+i*680)});setTimeout(()=>{$('hint').textContent='Sinu kord';document.querySelectorAll('.board button').forEach(b=>b.disabled=false)},400+seq.length*680)}
+if(k===2){
+let cols=3+Math.floor(n/3),total=cols*(cols-1),index=rand(total)
+ready=false
+task.innerHTML='<div class="board signal" style="--cols:'+cols+'">'+Array.from({length:total},(_,i)=>'<button id="go'+i+'" onclick="react('+i+','+index+')">Oota…</button>').join('')+'</div>'
+delay=setTimeout(()=>{let b=$('go'+index);b.className='on';b.textContent='VAJUTA!';ready=true;signal=performance.now()},1200+rand(2300))
+}}
+function pick(i){if(i!==seq[pos])return finish(false);pos++;$('hint').textContent='Sinu kord · '+pos+' / '+seq.length;if(pos===seq.length)finish(true)}
+function react(i,index){clearTimeout(delay);ready=ready&&i===index;if(ready)a.rt.push(performance.now()-signal);finish(ready)}
+function finish(ok){if(!active)return;active=false;a.ok+=+ok;a.ms+=performance.now()-start;clearInterval(timer);clearTimeout(hide);toast.hidden=true;show('<h2 class="center">'+(ok?'✓ Õige!':'Vale vastus')+'</h2>');setTimeout(()=>{if(++n<(k<3?8:4)){active=true;start=performance.now();timer=setInterval(notify,4000);if(n%3===1)notify();trial()}else{$('help').disabled=false;if(training){show('<h2>'+names[k]+'</h2><p>'+(k===3?'Tabamusi: 16 / 16 · Mööda: '+a.miss:'Õigeid vastuseid: '+a.ok+' / '+n)+' · Aeg: '+(a.ms/1000).toFixed(1).replace('.',',')+' s</p>'+btn('Harjuta uuesti','practice(k)')+' <button onclick="backHome()">Avalehele</button>');return}if(++k<9)guide();else{res.push(a);record();r++;show('<h2>Voor on lõppenud</h2>'+(fresh?'<b>★ Uus rekord!</b>':'')+'<p>'+a.ok+' õiget vastust 48-st · '+Math.round(a.ms/1000)+' s</p>'+records()+'<p>Puhka veidi ja suuna pilk ekraanilt kaugemale.</p>'+btn(r===3?'Vaata tulemusi':'Järgmine voor',r===3?'report()':'intro()'))}}},550)}
+function report(){let rows=[['Aeg (s)',x=>(x.ms/1000).toFixed(1).replace('.',',')],['Õigeid vastuseid',x=>x.ok+'/48'],['Mööda klõpsatud (nupp)',x=>x.miss],['Vigu',x=>48-x.ok],['Täpsus',x=>Math.round(x.ok/48*100)+'%'],['Reaktsiooniaeg (ms)',x=>x.rt.length?Math.round(x.rt.reduce((a,b)=>a+b)/x.rt.length):'–'],['Teateid',x=>x.shown],['Avatud teateid',x=>x.opened]]
+show('<span class="tag">KATSE LÕPETATUD</span><h2>Sinu tulemused</h2><table><tr><th>Näitaja</th><th>Vaikne</th><th>Teated</th><th>Minu valik</th></tr>'+rows.map(([t,f])=>'<tr><td>'+t+'</td>'+res.map(x=>'<td>'+f(x)+'</td>').join('')+'</tr>').join('')+'</table><p>Kolmanda vooru valik: '+a.settings+'. Heli oli '+(sound?'sees':'väljas')+'.</p><small>Aeg sisaldab signaali ootamist ja järjestuste näitamist. Keskmine reaktsiooniaeg arvestab ainult õigeid katseid. Avatud teadete arv näitab klõpse, mitte kõiki tähelepanu hajumise hetki.</small>'+records()+'<h3>Mida märkasid?</h3><p>Teate lugemisel liigub tähelepanu ülesandelt sõnumile. Tagasi pöördudes võib kuluda aega, et meenutada, kus pooleli jäid. Ka harjutamine, väsimus ja juhuslikud ooteajad võivad tulemust mõjutada. Üks katse ei tõesta põhjuslikku seost.</p><p>Võrdle kiirust ja täpsust. Millises voorus tegid kõige vähem vigu? Millised teated jätaksid õppimise ajaks sisse ja miks? Kavanda järgmine õppimisperiood koos pausiga.</p><textarea id="note" rows="5" placeholder="Kirjuta oma tähelepanekud siia…"></textarea><div id="copy" style="white-space:pre-wrap"></div><footer class="row"><button class="primary" onclick="save()">Prindi või salvesta PDF-ina</button><button onclick="if(confirm(&quot;Kas kustutada tulemused ja alustada uuesti?&quot;)){r=0;res=[];home();scrollTo(0,0)}">Alusta uuesti</button></footer>')}
+function save(){$('copy').textContent=$('note').value;window.print();$('copy').textContent=''}
+function resetScores(){if(confirm('Kas kustutada selle brauseri rekordid?')){book={};try{localStorage.removeItem('lab.records.5')}catch{}home()}}
+names.push('Püüa nupp kinni','Mis värvi on kiri?','Leia paarid','Järjesta arvud','Kuhu näitab keskmine nool?','Loenda kujundeid')
+instructions.push('Igal katsel tuleb nuppu tabada neli korda, kokku 16 korda. Pärast iga tabamust hüppab nupp kohe uude kohta. Kui klõpsad mööda, liigub nupp aeglasemalt.','Vali valge raamiga sõna kirja värv. Sõna tähendus võib sind eksitada.','Ava kaks kaarti korraga ja leia kõik paarid. Neljal katsel on vastavalt 6, 8, 12 ja 15 paari. Mida vähem käike, seda parem.','Klõpsa arvudel väikseimast suurimani. Vale valik lõpetab katse.','Vali keskmise noole suund. Ära lase teistel nooltel end segada.','Loe kokku ainult nimetatud kujundid ja vali õige arv.')
+let training=false;function practice(i){training=true;r=0;begin();k=i;guide()}function backHome(){training=false;r=0;res=[];home();scrollTo(0,0)}
+let jump,miss,book={},fresh=false,stored=true
+try{book=JSON.parse(localStorage.getItem('lab.records.5'))||{}}catch{stored=false}
+function record(){
+let old=book[r],x={ok:a.ok,time:Math.round(a.ms),miss:a.miss}
+fresh=!old||x.ok>old.ok||x.ok===old.ok&&x.time<old.time
+if(fresh)book[r]=x
+try{localStorage.setItem('lab.records.5',JSON.stringify(book))}catch{stored=false}
+}
+function records(){return '<h3>Voorude rekordid</h3>'+titles.map((t,i)=>'<div class="row"><span>'+t+'</span><b>'+(book[i]?book[i].ok+'/48 · '+(book[i].time/1000).toFixed(2).replace('.',',')+' s':'–')+'</b></div>').join('')+'<p><small>Esmalt loeb õigete vastuste arv, viigi korral kiirus. '+(stored?'Rekordid salvestatakse selles brauseris.':'Rekordid säilivad ainult lehe sulgemiseni.')+'</small></p>'}
+function mix(arr){for(let i=arr.length-1;i;i--){let j=rand(i+1);[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+function extra(task){
+const choices=(arr,correct)=>'<div class="choices">'+arr.map(x=>'<button onclick="finish('+(x===correct)+')">'+x+'</button>').join('')+'</div>'
+if(k===3){
+miss=0
+task.innerHTML='<p id="count"></p><div id="arena"><button class="on" id="catch">Püüa!</button></div>'
+let area=$('arena'),target=$('catch'),x=Math.random(),y=Math.random(),hops=0
+let hits=0
+function move(){
+x=(x+.28+Math.random()*.44)%1
+y=(y+.23+Math.random()*.54)%1
+target.style.setProperty('--x',x)
+target.style.setProperty('--y',y)
+jump=setTimeout(move,Math.min(2800,1250-n*85+miss*220+140*hops++))
+}
+function count(){
+$('attempt').textContent='Katse '+(n+1)+' / 4'
+$('progress').max=16
+$('progress').value=n*4+hits
+$('count').textContent='Tabamusi: '+hits+' / 4 · Kokku: '+(n*4+hits)+' / 16 · Mööda: '+a.miss
+}
+area.onclick=e=>{
+if(!active)return
+clearTimeout(jump)
+if(e.target===target){
+hops=0
+if(++hits===4){
+if(n===3)return finish(true)
+n++;a.ok++;hits=0;miss=0
+}
+count();move()
+}else{
+miss++;a.miss++;count();jump=setTimeout(move,Math.min(3000,1300+400*miss))
+}
+}
+count();move()
+}
+if(k===4){
+let words=['Punane','Sinine','Kollane','Roheline','Lilla','Valge'].slice(0,Math.min(6,4+n)),inks=['#ff6262','#669aff','#ffe139','#62ed87','#c68bff','#fff'],cols=n<2?3:5,total=[9,15,15,25][n],key=rand(words.length)
+task.innerHTML='<div class="board stim words" style="--cols:'+cols+'">'+Array.from({length:total},(_,i)=>{
+let center=i===Math.floor(total/2),ink=center?key:rand(words.length)
+return '<span class="'+(center?'focus':'')+'" style="color:'+inks[ink]+'">'+words[(ink+1+rand(words.length-1))%words.length]+'</span>'
+}).join('')+'</div>'+choices(words,words[key])
+}
+if(k===5){
+let goal=[6,8,12,15][n],deck=mix(Array.from('●▲◆■★♠♣♥♦☀☂☯♫☾✚✿✖⚑')).slice(0,goal)
+let cards=mix([...deck,...deck]),first=null,busy=false,pairs=0,moves=0
+task.innerHTML='<p id="moves">Paare: 0 / '+goal+' · Käike: 0</p><div class="board" style="--cols:'+(n<2?4:6)+'">'+cards.map(()=>'<button>?</button>').join('')+'</div>'
+task.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(busy||b.disabled)return;b.textContent=cards[i];b.disabled=true;b.className='on';if(!first){first=b;return}
+moves++
+let matched=first.textContent===b.textContent
+if(matched)pairs++
+$('moves').textContent='Paare: '+pairs+' / '+goal+' · Käike: '+moves
+if(matched){first.className=b.className='found';first=null;if(pairs===goal)finish(true)}
+else{busy=true;setTimeout(()=>{for(let v of [first,b]){v.textContent='?';v.disabled=false;v.className=''}first=null;busy=false},650)}})}
+if(k===6){let numbers=mix(Array.from({length:90},(_,i)=>10+i)).slice(0,[12,16,20,25][n]),sorted=[...numbers].sort()
+task.innerHTML='<div class="board" style="--cols:'+(n<2?4:5)+'">'+numbers.map(x=>'<button>'+x+'</button>').join('')+'</div>'
+task.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(numbers[i]!==sorted.shift())return finish(false);b.disabled=true;b.className='on';if(!sorted.length)finish(true)})}
+if(k===7){
+let arrows=['←','→','↑','↓'],key=arrows[rand(4)],cols=[5,7,9,11][n],total=cols*(n<2?5:7)
+task.innerHTML='<div class="board stim" style="--cols:'+cols+'">'+Array.from({length:total},(_,i)=>'<span>'+(i===Math.floor(total/2)?key:arrows[rand(4)])+'</span>').join('')+'</div>'+choices(arrows,key).replace('choices','choices arrows')
+}
+if(k===8){
+let shapes=mix(['●','▲','◆','■','★','✚']),cols=7+n,total=cols*cols,base=6+3*n,num=base+rand(6)
+task.innerHTML='<p>Loenda: <b style="font-size:25px">'+shapes[0]+'</b></p><div class="board stim" style="--cols:'+cols+'">'+mix(Array.from({length:total},(_,i)=>i<num?shapes[0]:shapes[1+rand(5)])).map(x=>'<span>'+x+'</span>').join('')+'</div>'+choices(Array.from({length:6},(_,i)=>base+i),num)
+}
+}
+home()
+</script></html>
